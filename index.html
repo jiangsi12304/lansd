@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具导航 - 一站式访问主流AI助手</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5', // 主色调：深紫色，代表智能与创新
+                        doubao: '#2E7D32',  // 豆包绿色
+                        kimi: '#1976D2',    // Kimi蓝色
+                        deepseek: '#7B1FA2', // DeepSeek紫色
+                        chatgpt: '#10A37F', // ChatGPT绿色
+                        gemini: '#8E24AA',  // Gemini紫色
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+            }
+            .glass-effect {
+                @apply bg-white/80 backdrop-blur-md;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gradient-to-br from-indigo-50 to-purple-50 min-h-screen text-gray-800">
+    <!-- 导航栏 -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+        <div class="glass-effect shadow-sm">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-purple-400 flex items-center justify-center">
+                        <i class="fa fa-brain text-white text-xl"></i>
+                    </div>
+                    <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">AI工具导航</h1>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#tools" class="font-medium hover:text-primary transition-colors">AI工具</a>
+                    <a href="#features" class="font-medium hover:text-primary transition-colors">功能特点</a>
+                    <a href="#about" class="font-medium hover:text-primary transition-colors">关于</a>
+                </nav>
+                
+                <button class="md:hidden text-gray-700" id="menu-toggle">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden glass-effect border-t" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#tools" class="py-2 font-medium hover:text-primary transition-colors">AI工具</a>
+                <a href="#features" class="py-2 font-medium hover:text-primary transition-colors">功能特点</a>
+                <a href="#about" class="py-2 font-medium hover:text-primary transition-colors">关于</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 pt-28 pb-16">
+        <!-- 英雄区域 -->
+        <section class="text-center py-12 md:py-20">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold mb-6 leading-tight">
+                一站式访问<span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-purple-600">主流AI工具</span>
+            </h2>
+            <p class="text-gray-600 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                无需记住多个网址，在这里快速打开豆包、Kimi、DeepSeek等热门AI助手，提升你的工作效率
+            </p>
+            <a href="#tools" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3 rounded-full shadow-lg shadow-primary/20 transition-all duration-300 transform hover:-translate-y-0.5">
+                立即使用 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+        </section>
+
+        <!-- AI工具区域 -->
+        <section id="tools" class="py-12">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">热门AI工具</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">点击下方卡片快速打开对应的AI工具，支持在新窗口中打开</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- 豆包 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-doubao"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-doubao/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-comment-o text-doubao text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">豆包</h3>
+                        <p class="text-gray-500 text-sm mb-6">字节跳动推出的智能助手，擅长中文对话与创作</p>
+                        <a href="https://www.doubao.com" target="_blank" class="inline-flex items-center justify-center w-full bg-doubao/10 hover:bg-doubao/20 text-doubao font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开豆包 <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Kimi -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-kimi"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-kimi/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-comments-o text-kimi text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Kimi</h3>
+                        <p class="text-gray-500 text-sm mb-6">Moonshot AI推出的AI助手，长文本处理能力出色</p>
+                        <a href="https://kimi.moonshot.cn" target="_blank" class="inline-flex items-center justify-center w-full bg-kimi/10 hover:bg-kimi/20 text-kimi font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开Kimi <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- DeepSeek -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-deepseek"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-deepseek/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-lightbulb-o text-deepseek text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">DeepSeek</h3>
+                        <p class="text-gray-500 text-sm mb-6">深度求索推出的AI工具，专注于代码和数学推理</p>
+                        <a href="https://www.deepseek.com" target="_blank" class="inline-flex items-center justify-center w-full bg-deepseek/10 hover:bg-deepseek/20 text-deepseek font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开DeepSeek <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- ChatGPT -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-chatgpt"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-chatgpt/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-robot text-chatgpt text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">ChatGPT</h3>
+                        <p class="text-gray-500 text-sm mb-6">OpenAI推出的革命性AI对话模型，功能全面</p>
+                        <a href="https://chat.openai.com" target="_blank" class="inline-flex items-center justify-center w-full bg-chatgpt/10 hover:bg-chatgpt/20 text-chatgpt font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开ChatGPT <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Gemini -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-gemini"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-gemini/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-star-o text-gemini text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Gemini</h3>
+                        <p class="text-gray-500 text-sm mb-6">Google推出的多模态AI模型，支持文本、图像理解</p>
+                        <a href="https://gemini.google.com" target="_blank" class="inline-flex items-center justify-center w-full bg-gemini/10 hover:bg-gemini/20 text-gemini font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开Gemini <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Claude -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-blue-400"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-blue-400/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-paper-plane-o text-blue-400 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Claude</h3>
+                        <p class="text-gray-500 text-sm mb-6">Anthropic推出的AI助手，注重安全性和可解释性</p>
+                        <a href="https://claude.ai" target="_blank" class="inline-flex items-center justify-center w-full bg-blue-400/10 hover:bg-blue-400/20 text-blue-400 font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开Claude <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 文心一言 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-red-500"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-red-500/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-heart-o text-red-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">文心一言</h3>
+                        <p class="text-gray-500 text-sm mb-6">百度推出的生成式对话产品，中文理解能力强</p>
+                        <a href="https://yiyan.baidu.com" target="_blank" class="inline-flex items-center justify-center w-full bg-red-500/10 hover:bg-red-500/20 text-red-500 font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开文心一言 <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 讯飞星火 -->
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover group">
+                    <div class="h-3 bg-orange-500"></div>
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-xl bg-orange-500/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                            <i class="fa fa-fire text-orange-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">讯飞星火</h3>
+                        <p class="text-gray-500 text-sm mb-6">科大讯飞推出的认知智能大模型，多领域适用</p>
+                        <a href="https://xinghuo.xfyun.cn" target="_blank" class="inline-flex items-center justify-center w-full bg-orange-500/10 hover:bg-orange-500/20 text-orange-500 font-medium px-4 py-3 rounded-lg transition-colors">
+                            打开讯飞星火 <i class="fa fa-external-link ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 添加自定义工具 -->
+            <div class="mt-10 text-center">
+                <button id="add-custom-tool" class="inline-flex items-center bg-white border-2 border-dashed border-gray-300 hover:border-primary text-gray-700 hover:text-primary font-medium px-6 py-3 rounded-lg transition-colors">
+                    <i class="fa fa-plus mr-2"></i> 添加自定义工具
+                </button>
+            </div>
+        </section>
+        
+        <!-- 功能特点区域 -->
+        <section id="features" class="py-16 mt-16 bg-white rounded-2xl shadow-md p-8 md:p-12">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">功能特点</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">我们的AI工具导航提供简单高效的方式访问各类AI助手</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-bolt text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">快速访问</h3>
+                    <p class="text-gray-600">无需记住多个网址，一键直达你需要的AI工具，节省时间</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-window-maximize text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">新窗打开</h3>
+                    <p class="text-gray-600">所有链接默认在新窗口打开，保持导航页始终可用</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-xl hover:bg-gray-50 transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-plus-circle text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">自定义添加</h3>
+                    <p class="text-gray-600">可以添加你常用的其他AI工具，打造个性化导航页</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 关于区域 -->
+        <section id="about" class="py-16 text-center">
+            <div class="max-w-2xl mx-auto">
+                <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-8">
+                    <i class="fa fa-info-circle text-primary text-3xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-6">关于AI工具导航</h2>
+                <p class="text-gray-600 mb-6">
+                    AI工具导航是一个聚合了当前主流人工智能助手的网站，旨在为用户提供便捷的访问方式。
+                    随着AI技术的快速发展，各类AI工具层出不穷，我们希望通过这个导航页，
+                    帮助用户快速找到并使用适合自己的AI工具。
+                </p>
+                <p class="text-gray-500 text-sm">
+                    本网站仅提供导航服务，所有AI工具的内容和服务由各自的提供商负责。
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 添加自定义工具模态框 -->
+    <div id="custom-tool-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 transform transition-all scale-95 opacity-0" id="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">添加自定义AI工具</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="custom-tool-form">
+                <div class="mb-5">
+                    <label for="tool-name" class="block text-sm font-medium text-gray-700 mb-1">工具名称</label>
+                    <input type="text" id="tool-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="例如：豆包" required>
+                </div>
+                <div class="mb-5">
+                    <label for="tool-url" class="block text-sm font-medium text-gray-700 mb-1">网址</label>
+                    <input type="url" id="tool-url" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="例如：https://www.doubao.com" required>
+                </div>
+                <div class="mb-5">
+                    <label for="tool-description" class="block text-sm font-medium text-gray-700 mb-1">描述</label>
+                    <input type="text" id="tool-description" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors" placeholder="简单描述这个工具的特点">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">选择颜色</label>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-blue-500 ring-2 ring-transparent hover:ring-offset-2" data-color="blue-500"></button>
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-green-500 ring-2 ring-transparent hover:ring-offset-2" data-color="green-500"></button>
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-purple-500 ring-2 ring-transparent hover:ring-offset-2" data-color="purple-500"></button>
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-red-500 ring-2 ring-transparent hover:ring-offset-2" data-color="red-500"></button>
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-yellow-500 ring-2 ring-transparent hover:ring-offset-2" data-color="yellow-500"></button>
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-indigo-500 ring-2 ring-transparent hover:ring-offset-2" data-color="indigo-500"></button>
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-pink-500 ring-2 ring-transparent hover:ring-offset-2" data-color="pink-500"></button>
+                        <button type="button" class="color-selector w-8 h-8 rounded-full bg-teal-500 ring-2 ring-transparent hover:ring-offset-2" data-color="teal-500"></button>
+                    </div>
+                    <input type="hidden" id="selected-color" value="blue-500">
+                </div>
+                <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 rounded-lg transition-colors">
+                    添加工具
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="fixed bottom-6 right-6 bg-white text-gray-800 px-6 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center z-50">
+        <i class="fa fa-check-circle text-green-500 mr-2"></i>
+        <span id="notification-text">操作成功</span>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-purple-400 flex items-center justify-center">
+                        <i class="fa fa-brain text-white text-xl"></i>
+                    </div>
+                    <h2 class="text-xl font-bold">AI工具导航</h2>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400 mb-2">一站式访问主流AI助手</p>
+                    <p class="text-gray-500 text-sm">&copy; 2023 AI工具导航 - 保留所有权利</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 基础路径设置 - 适配GitHub项目页面
+        const basePath = '/jiangsi12304';
+        
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow');
+            } else {
+                navbar.classList.remove('shadow');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动 - 适配项目页面路径
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // 模态框操作
+        const addCustomToolBtn = document.getElementById('add-custom-tool');
+        const customToolModal = document.getElementById('custom-tool-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalBtn = document.getElementById('close-modal');
+        const customToolForm = document.getElementById('custom-tool-form');
+        
+        function openModal() {
+            customToolModal.classList.remove('hidden');
+            // 触发动画
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            // 阻止背景滚动
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                customToolModal.classList.add('hidden');
+                // 恢复背景滚动
+                document.body.style.overflow = '';
+            }, 300);
+        }
+        
+        addCustomToolBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        
+        // 点击模态框外部关闭
+        customToolModal.addEventListener('click', (e) => {
+            if (e.target === customToolModal) {
+                closeModal();
+            }
+        });
+        
+        // 颜色选择
+        const colorSelectors = document.querySelectorAll('.color-selector');
+        const selectedColorInput = document.getElementById('selected-color');
+        
+        colorSelectors.forEach(selector => {
+            // 设置默认选中第一个颜色
+            if (selector === colorSelectors[0]) {
+                selector.classList.add('ring-primary', 'ring-offset-2');
+            }
+            
+            selector.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // 移除其他颜色的选中状态
+                colorSelectors.forEach(s => {
+                    s.classList.remove('ring-primary', 'ring-offset-2');
+                    s.classList.add('ring-transparent');
+                });
+                
+                // 添加当前颜色的选中状态
+                selector.classList.remove('ring-transparent');
+                selector.classList.add('ring-primary', 'ring-offset-2');
+                
+                // 保存选中的颜色
+                selectedColorInput.value = selector.getAttribute('data-color');
+            });
+        });
+        
+        // 显示通知
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            const icon = notification.querySelector('i');
+            
+            notificationText.textContent = message;
+            
+            // 设置通知类型样式
+            if (isError) {
+                icon.className = 'fa fa-exclamation-circle text-red-500 mr-2';
+            } else {
+                icon.className = 'fa fa-check-circle text-green-500 mr-2';
+            }
+            
+            // 显示通知
+            notification.classList.remove('translate-y-20', 'opacity-0');
+            notification.classList.add('translate-y-0', 'opacity-100');
+            
+            // 3秒后隐藏通知
+            setTimeout(() => {
+                notification.classList.remove('translate-y-0', 'opacity-100');
+                notification.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+        
+        // 添加自定义工具表单提交
+        customToolForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const toolName = document.getElementById('tool-name').value;
+            const toolUrl = document.getElementById('tool-url').value;
+            const toolDescription = document.getElementById('tool-description').value;
+            const toolColor = document.getElementById('selected-color').value;
+            
+            if (!toolName || !toolUrl) {
+                showNotification('请填写工具名称和网址', true);
+                return;
+            }
+            
+            // 确保URL以http://或https://开头
+            let formattedUrl = toolUrl;
+            if (!formattedUrl.startsWith('http://') && !formattedUrl.startsWith('https://')) {
+                formattedUrl = 'https://' + formattedUrl;
+            }
+            
+            // 创建新的工具卡片
+            const toolsGrid = document.querySelector('#tools .grid');
+            const newToolCard = document.createElement('div');
+            newToolCard.className = 'bg-white rounded-2xl shadow-md overflow-hidden card-hover group';
+            
+            // 随机选择一个图标
+            const icons = ['fa-rocket', 'fa-lightbulb-o', 'fa-robot', 'fa-magic', 'fa-brain', 'fa-code'];
+            const randomIcon = icons[Math.floor(Math.random() * icons.length)];
+            
+            newToolCard.innerHTML = `
+                <div class="h-3 bg-${toolColor}"></div>
+                <div class="p-6">
+                    <div class="w-14 h-14 rounded-xl bg-${toolColor}/10 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i class="fa ${randomIcon} text-${toolColor} text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">${toolName}</h3>
+                    <p class="text-gray-500 text-sm mb-6">${toolDescription || '自定义AI工具'}</p>
+                    <a href="${formattedUrl}" target="_blank" class="inline-flex items-center justify-center w-full bg-${toolColor}/10 hover:bg-${toolColor}/20 text-${toolColor} font-medium px-4 py-3 rounded-lg transition-colors">
+                        打开工具 <i class="fa fa-external-link ml-2"></i>
+                    </a>
+                </div>
+            `;
+            
+            // 添加到网格中
+            toolsGrid.appendChild(newToolCard);
+            
+            // 关闭模态框并重置表单
+            closeModal();
+            customToolForm.reset();
+            
+            // 显示成功通知
+            showNotification(`已成功添加 ${toolName}`);
+        });
+        
+        // 页面加载时的动画效果
+        document.addEventListener('DOMContentLoaded', () => {
+            const toolCards = document.querySelectorAll('#tools .card-hover');
+            
+            // 为每个卡片添加延迟动画
+            toolCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+        });
+    </script>
+</body>
+</html>
